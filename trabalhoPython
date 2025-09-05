@@ -1,0 +1,61 @@
+from selenium import webdriver
+from selenium.webdriver.common.by import By
+from selenium.webdriver.common.keys import Keys
+import time
+
+def test_saucedemo(driver):
+    driver.get("https://www.saucedemo.com")
+    driver.find_element(By.ID, "user-name").send_keys("standard_user")
+    driver.find_element(By.ID, "password").send_keys("secret_sauce")
+    driver.find_element(By.ID, "login-button").click()
+    time.sleep(2)
+    assert "inventory" in driver.current_url
+    print("SauceDemo login successful")
+    driver.get("https://www.saucedemo.com")  
+
+def test_theinternet(driver):
+    driver.get("https://the-internet.herokuapp.com/login")
+    driver.find_element(By.ID, "username").send_keys("tomsmith")
+    driver.find_element(By.ID, "password").send_keys("SuperSecretPassword!")
+    driver.find_element(By.CSS_SELECTOR, "button.radius").click()
+    time.sleep(2)
+   
+    assert "secure" in driver.current_url
+    print("TheInternet login successful")
+    driver.get("https://the-internet.herokuapp.com/login")  
+
+def test_practicetestautomation(driver):
+    driver.get("https://practicetestautomation.com/practice-test-login/")
+    driver.find_element(By.ID, "username").send_keys("student")
+    driver.find_element(By.ID, "password").send_keys("Password123")
+    driver.find_element(By.ID, "submit").click()
+    time.sleep(2)
+    
+    success_message = driver.find_element(By.CLASS_NAME, "post-title").text
+    assert "Logged In Successfully" in success_message
+    print("PracticeTestAutomation login successful")
+    driver.get("https://practicetestautomation.com/practice-test-login/")  
+
+def test_orangehrm(driver):
+    driver.get("https://opensource-demo.orangehrmlive.com/")
+    driver.find_element(By.ID, "txtUsername").send_keys("Admin")
+    driver.find_element(By.ID, "txtPassword").send_keys("admin123")
+    driver.find_element(By.ID, "btnLogin").click()
+    time.sleep(2)
+    
+    assert "dashboard" in driver.current_url
+    print("OrangeHRM login successful")
+
+def main():
+    driver = webdriver.Chrome()  
+    driver.maximize_window()
+    try:
+        test_saucedemo(driver)
+        test_theinternet(driver)
+        test_practicetestautomation(driver)
+        test_orangehrm(driver)
+    finally:
+        driver.quit()
+
+if __name__ == "__main__":
+    main()
